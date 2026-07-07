@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Social App</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <nav class="topbar">
+            <div class="brand">
+                <img src="logo.svg" alt="Mini Social logo" class="brand-logo-img">
+                <span>Mini Social</span>
+            </div>
+            <div class="nav-actions">
+                <div id="navUser" class="nav-user" style="display:none;">
+                    <div id="navAvatar" class="avatar avatar-small"></div>
+                    <span id="welcome">Guest</span>
+                </div>
+                <button id="logoutBtn" class="primary-btn" onclick="logout()" style="display:none;">Logout</button>
+            </div>
+        </nav>
+
+        <div id="authView" class="auth-view card">
+            <div class="auth-hero">
+                <img src="logo.svg" alt="Mini Social logo" class="hero-logo">
+                <h2>Welcome to Mini Social</h2>
+                <p>Share updates, connect with friends, and stay in sync.</p>
+            </div>
+            <h2>Create Account</h2>
+            <input type="text" id="name" placeholder="Name">
+            <input type="email" id="email" placeholder="Email">
+            <input type="password" id="password" placeholder="Password">
+            <button class="primary-btn" onclick="register()">Register</button>
+
+            <h2>Login</h2>
+            <input type="email" id="loginEmail" placeholder="Email">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button class="secondary-btn" onclick="login()">Login</button>
+        </div>
+
+        <div id="dashboardView" class="dashboard-view" style="display:none;">
+            <aside class="sidebar card">
+                <button class="nav-link active" data-view="home">Home Feed</button>
+                <button class="nav-link" data-view="profile">My Profile</button>
+                <button class="nav-link" data-view="search">Search Users</button>
+                <button class="nav-link" data-view="chat">Personal Chats</button>
+                <button class="nav-link logout-link" onclick="logout()">Logout</button>
+            </aside>
+
+            <main class="content-area">
+                <section id="homeSection" class="panel"></section>
+                <section id="profileSection" class="panel" style="display:none;"></section>
+                <section id="searchSection" class="panel" style="display:none;"></section>
+                <section id="chatSection" class="panel" style="display:none;"></section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
