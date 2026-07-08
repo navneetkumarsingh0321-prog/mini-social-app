@@ -11,10 +11,11 @@ app.use(express.json());
 app.use(express.static("public"));
 
 const db = mysql.createConnection({
-    host: "localhost",
-    user: "root",
-    password: "Navneet@123",
-    database: "mini_social_app"
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    port: process.env.DB_PORT
 });
 
 function ensureSchema() {
@@ -136,7 +137,7 @@ app.post("/upload", upload.single("profile"), (req, res) => {
 
 });
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Home Route
 app.get("/", (req, res) => {
