@@ -10,12 +10,16 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static("public"));
 
-const db = mysql.createConnection({
+const db = mysql.createPool({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
-    port: process.env.DB_PORT
+    port: Number(process.env.DB_PORT),
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0,
+    connectTimeout: 10000
 });
 
 function ensureSchema() {
@@ -87,11 +91,13 @@ function ensureSchema() {
     });
 }
 
-db.connect((err) => {
+db.getConnection((err, connection) => {
     if (err) {
-        console.log(err);
+        console.error("MySQL connection failed:", err.message);
         return;
     }
+
+    connection.release();
     console.log("✅ MySQL Connected");
     ensureSchema();
 });
